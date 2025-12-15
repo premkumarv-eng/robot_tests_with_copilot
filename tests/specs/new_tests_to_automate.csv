@@ -1,0 +1,2 @@
+test_name,test_description,steps
+test_with_wrong_password.robot,Connecing to a SSID with wrong password and expecting connection to fail,"1. Scan for SSIDs | 2. Try to connect to ssid holding in ${ssid} with password as 'dummyvalue' | 3. Verify that connection is not established | 4. Verify that IP is not allocated for the interfacet"
