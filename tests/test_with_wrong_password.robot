@@ -8,7 +8,7 @@ ${ssid}    vvdn-testing-5g
 Test With Wrong Password
     [Documentation]    Connecting to a SSID with wrong password and expecting connection to fail
     Scan For SSIDs
-    Connect To Ssid    ${ssid}    dummyvalue
+    Connect To Ssid    ${ssid}    invalidssid
     ${connected}=    Verify Connection    ${ssid}
     Should Not Be True    ${connected}
     ${ip}=    Get Curr Ip
