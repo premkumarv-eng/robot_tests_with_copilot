@@ -12,6 +12,6 @@ Test SSID Connections
         ${band}=    Get Connected Band
         Should Be Equal    ${band}    5 GHz
         ${ip}=    Get Curr Ip
-        Should Match Regexp    ${ip}    \d+\.\d+\.\d+\.\d+
+        Should Match Regexp    ${ip}    \\d+\.\\d+\.\\d+\.\\d+
         Disconnect From Ssid
     END

@@ -35,10 +35,11 @@ class WindowsClientConfig(ClientConfig):
         cmd = "netsh wlan show networks mode=bssid"
         p_output = subprocess.run(cmd, capture_output=True, text=True, shell=True)
         networks_cmd_output = p_output.stdout
+        print(networks_cmd_output)
         # ssids = re.findall(r'SSID \d+ : (.*)', networks_cmd_output)
         # bssids = re.findall(r'(BSSID \d)', networks_cmd_output)
         # bands = re.findall(r'/Band\s+:\s(2.4 GHz|5 GHz)/gm', networks_cmd_output)
-        networks = re.split(r'SSID \d :', networks_cmd_output)
+        networks = re.split(r'SSID \d+ :', networks_cmd_output)
         ssids = {}
         for network in networks[1:]:
             bssid_networks = re.split(r'BSSID', network)
@@ -57,7 +58,7 @@ class WindowsClientConfig(ClientConfig):
         return self.available_networks  
 
     def generate_xml(self, ssid, password):
-        xml_template = '''<?xml version="1.0"?>
+        xml_template = f'''<?xml version="1.0"?>
             <WLANProfile xmlns="http://www.microsoft.com/networking/WLAN/profile/v1">
                 <name>{ssid}</name>
                 <SSIDConfig>
@@ -93,9 +94,9 @@ class WindowsClientConfig(ClientConfig):
         xml_profile_name = self.generate_xml(ssid, password)
         subprocess.run(f'netsh wlan add profile filename="{xml_profile_name}"', capture_output=True, 
                        text=True, shell=True)
-        subprocess.run(f'netsh wlan connect name="{ssid}"', capture_output=True, 
+        p_output = subprocess.run(f'netsh wlan connect name="{ssid}"', capture_output=True, 
                        text=True, shell=True)
-
+        return p_output.stdout
     
     def verify_connection(self, ssid):
         p_output = subprocess.run('netsh wlan show interfaces', capture_output=True, 
@@ -118,7 +119,7 @@ class WindowsClientConfig(ClientConfig):
     def ping_a_host(self, host='8.8.8.8'):
         result = subprocess.run(["ping", "-n", "2", host], capture_output=True, text=True)
         success = "(0% loss)" in result.stdout
-        return success, result.stdout
+        return success
 
     def disconnect_from_ssid(self):
         subprocess.run('netsh wlan disconnect', capture_output=True, text=True, shell=True)
@@ -153,7 +154,7 @@ class WifiLibrary:
         return self.client.scan_for_ssid()
     
     def connect_to_ssid(self, ssid, password):
-        self.client.connect_to_ssid(ssid, password)
+        return self.client.connect_to_ssid(ssid, password)
     
     def verify_connection(self, ssid):
         return self.client.verify_connection(ssid)
@@ -162,4 +163,10 @@ class WifiLibrary:
         return self.client.get_curr_ip()
     
     def ping_a_host(self, host='8.8.8.8'):
-        pass
+        return self.client.ping_a_host(host)
+    
+    def disconnect_from_ssid(self):
+        self.client.disconnect_from_ssid()
+    
+    def connected_band(self):
+        return self.client.get_connected_band()
