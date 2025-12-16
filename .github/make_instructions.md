@@ -17,6 +17,15 @@ These instructions apply to all Copilot Agent Mode actions in this repository.
     - Do not rewrite existing log entries in that file.
     - The timestamp should be IST Kolkota time.
 
+## Test Automation from Specifications
+
+- When test specifications are provided (e.g. CSV files under `tests/specs/`),
+  treat them as the source of truth for test behavior.
+- Implement Robot Framework tests under `tests/` based on these specifications.
+- Do not invent test cases beyond what is described unless explicitly asked.
+- Reuse existing libraries from `src/` where possible.
+
+
 ## Code Quality
 
 - Follow idiomatic conventions for the language.

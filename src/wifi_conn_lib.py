@@ -156,10 +156,10 @@ class WifiLibrary:
         self.client.connect_to_ssid(ssid, password)
     
     def verify_connection(self, ssid):
-        pass
+        return self.client.verify_connection(ssid)
 
     def get_curr_ip(self):
-        pass
+        return self.client.get_curr_ip()
     
     def ping_a_host(self, host='8.8.8.8'):
         pass
